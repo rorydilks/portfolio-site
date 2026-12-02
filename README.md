@@ -14,7 +14,7 @@ Designed and directed by Rory Dilks, built with AI agents.
 
 This repository is a sanitised copy of the source, published on GitHub as a portfolio piece. It does not include secrets, Cloudflare account or database ids, `node_modules`, deploy caches or design-review screenshots.
 
-Current version: **v4.3** (2 December 2026): a "What I'm working on" section (Projects in the nav) and the header CV link opens the PDF in a new tab. v4.2 added "View the code" links for all four apps.
+Current version: **v4.4** (2 December 2026): the website-pitch wording no longer says no one has said yes yet. v4.3 added What I'm working on (Projects) and the header CV link.
 
 ## What I directed
 
