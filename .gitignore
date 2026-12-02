@@ -1,0 +1,28 @@
+# Dependencies and local tool state
+node_modules/
+.wrangler/
+.wrangler-cache/
+.deploy-web/
+.wrangler-deploy.toml
+.wrangler-test.toml
+.wrangler-*.toml
+
+# Secrets and local env (never commit)
+.dev.vars
+.env
+.env.*
+*.pem
+
+# Build output and caches
+dist/
+build/
+out/
+coverage/
+.cache/
+.next/
+
+# OS
+.DS_Store
+
+# Design-review screenshots (not part of the site)
+shots/

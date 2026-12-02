@@ -1,0 +1,9 @@
+{
+  "name": "rory-dilks-portfolio",
+  "private": true,
+  "type": "module",
+  "description": "Draft portfolio site for Rory Dilks. Do not deploy until he says it can go live.",
+  "scripts": {
+    "deploy": "node tools/deploy.mjs"
+  }
+}

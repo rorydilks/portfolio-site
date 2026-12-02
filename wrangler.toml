@@ -1,0 +1,12 @@
+# Portfolio site for Rory Dilks.
+# Local preview: open web/index.html (it includes the draft banner and noindex, both inside build:draft blocks).
+# Deploy: npm run deploy, which copies web/ to .deploy-web, strips the build:draft blocks,
+# then runs wrangler. Do not run this until Rory says the site can go live.
+# No Cloudflare account id or database id belongs in this file.
+name = "rory-dilks-portfolio"
+main = "worker/src/index.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./web"
+binding = "ASSETS"

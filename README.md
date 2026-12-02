@@ -1,0 +1,50 @@
+# Portfolio site
+
+A single-page, mobile-first portfolio for Rory Dilks (Year 12): "I tell AI what to build, then check it". It shows four apps, a short note on how he runs his AI team, and one primary action, a "Get in touch" mailto button.
+
+This repository is a sanitised copy of the source, prepared for GitHub. It does not include secrets, Cloudflare account or database ids, `node_modules`, deploy caches or design-review screenshots. Private repo; the live site is at https://rory-dilks-portfolio.lifts-220f.workers.dev
+
+Current version: **v3** (2 December 2026), with the phone-stack scroll hero and the richer page motion.
+
+## What I directed
+
+Rory Dilks chose the wording (full name and Year 12 only, no age or town), the live app links, lifeguarding in the Pay & Goals text, and his personal Gmail for contact. He asked for the same feel and fonts as his tutoring site, with its own colour scheme, then a phone-stack hero like that site's full-screen motion. An AI agent, Digby, built and tested the site. Critiquito reviewed the design, and those fixes were shipped. I did not write the code myself.
+
+## Look
+
+Layout, motion and fonts follow the feel of the tutoring site (Source Serif 4 headings, Instrument Sans body, floating pill header), with a different palette on purpose: stone paper, near-black ink and a deep sea accent. Each app section has a 3px top rule in that app's own button colour. App screenshots swipe sideways on a phone. Reveals only apply to headings and screenshot strips, and everything is visible with no JS or with `prefers-reduced-motion`. No emojis.
+
+Screenshots in `web/images/` are from test or empty accounts, resized to 720px wide. The Pay & Goals split is demo data, not a real payslip.
+
+## Tech
+
+- Plain HTML, CSS and JavaScript in `web/`, served by a Cloudflare Worker (`rory-dilks-portfolio`) with static assets.
+- No database and no accounts. The Worker just passes requests to the assets binding.
+- The draft banner and the `noindex, nofollow` tag sit inside `<!-- build:draft:start -->` and `<!-- build:draft:end -->` blocks in `web/index.html`. `npm run deploy` copies the site to `.deploy-web`, removes every such block, refuses to continue if any draft text is left, and then runs Wrangler. The local preview keeps both.
+
+## Local preview
+
+Open `web/index.html` in a browser, or serve the `web/` folder. The local copy still has the draft banner and noindex tag. Those are stripped only when deploying.
+
+## Deploy
+
+```bash
+npm run deploy
+```
+
+That is the same as `node tools/deploy.mjs`. It needs Wrangler credentials in the environment. No account or database ids are stored here. This repository is a source copy and is not wired to anyone's Cloudflare account.
+
+The live Worker is `rory-dilks-portfolio` at https://rory-dilks-portfolio.lifts-220f.workers.dev.
+
+## Layout
+
+```
+web/                 the site (HTML, CSS, JS, images)
+worker/src/index.js  passes requests to the assets binding
+wrangler.toml        Worker name rory-dilks-portfolio (no account id)
+tools/deploy.mjs     strips the draft blocks, then deploys
+```
+
+## Licence
+
+Private source, prepared as a portfolio piece.

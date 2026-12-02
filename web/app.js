@@ -1,0 +1,187 @@
+/* Portfolio motion. Only runs with JS and without prefers-reduced-motion:
+   otherwise html.hm / html.rv are never set and the page is fully static,
+   with every section, phone and number visible. */
+(function () {
+  var R = document.documentElement;
+  var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var nav = document.getElementById("mainnav");
+  var btn = document.querySelector(".menu");
+
+  /* Menu: label switches to Close while open */
+  if (btn && nav) {
+    var setMenu = function (open) {
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      nav.classList.toggle("open", open);
+      btn.textContent = open ? "Close" : "Menu";
+    };
+    btn.addEventListener("click", function () { setMenu(btn.getAttribute("aria-expanded") !== "true"); });
+    nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  }
+
+  /* Swipe strips: keyboard focus only when they scroll; hide the peeked caption */
+  var strips = [].slice.call(document.querySelectorAll(".strip"));
+  function syncStrip(s) {
+    s.querySelectorAll("figure").forEach(function (fig) {
+      var c = fig.offsetLeft + fig.offsetWidth / 2;
+      fig.classList.toggle("is-current", c >= s.scrollLeft && c < s.scrollLeft + s.clientWidth);
+    });
+  }
+  function stripSetup() {
+    strips.forEach(function (s) {
+      var scrolls = s.scrollWidth > s.clientWidth + 2;
+      s.classList.toggle("peek", scrolls);
+      if (scrolls) { s.setAttribute("tabindex", "0"); syncStrip(s); }
+      else { s.removeAttribute("tabindex"); s.querySelectorAll("figure").forEach(function (f) { f.classList.remove("is-current"); }); }
+    });
+  }
+  strips.forEach(function (s) { s.addEventListener("scroll", function () { syncStrip(s); }, { passive: true }); });
+  stripSetup();
+  window.addEventListener("resize", stripSetup);
+
+  if (reduced || !("IntersectionObserver" in window) || !window.requestAnimationFrame) return;
+
+  R.classList.add("rv");
+  var hero = document.querySelector(".hero");
+  var stick = hero && hero.querySelector(".hero-stick");
+  var text = hero && hero.querySelector(".hero-text");
+  var phones = hero ? [].slice.call(hero.querySelectorAll(".ph")) : [];
+  if (hero && stick && text && phones.length === 4) R.classList.add("hm");
+
+  var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  var easeIO = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
+  var easeIn = function (t) { return t * t * t; };
+
+  var K = [-1.5, -0.5, 0.5, 1.5], ROT = [-11, -3.5, 3.5, 11], ARC = [30, 6, 6, 30], Z = [1, 2, 2, 1];
+  var t0 = performance.now(), introMs = 1500, busy = false, geo = null;
+
+  function measure() {
+    var vw = R.clientWidth || window.innerWidth;
+    var vh = stick.clientHeight || window.innerHeight;
+    var anchor = text.offsetTop + text.offsetHeight + (vw <= 720 ? 26 : 34);
+    var avail = vh - anchor;
+    var cap = vw <= 720 ? vw * 0.3 : Math.min(vw * 0.18, 210);
+    var W = Math.max(92, Math.min(cap, (avail + 50) / 1.703));
+    var gap = Math.max(12, W * 0.14);
+    var s = Math.min(vw <= 720 ? 1 : 1.12, (vw - 28) / (4 * W + 3 * gap));
+    var H = W * 1.703;
+    var rowTop = Math.max(70, (vh - H * s) / 2 - 18);
+    // On a phone the four line up as a 2 x 2 grid, so they stay big enough to read
+    var grid = vw <= 720;
+    if (grid) {
+      var tag = 44, avail2 = vh - 100;
+      s = Math.min(1.25, (vw - 48 - gap) / (2 * W), (avail2 - gap - 2 * tag) / (2 * H));
+      rowTop = Math.max(84, 64 + (vh - 64 - (2 * H * s + gap + 2 * tag)) / 2);
+    }
+    geo = { vw: vw, vh: vh, anchor: anchor, W: W, gap: gap, s: s, H: H, rowTop: rowTop, grid: grid };
+    phones.forEach(function (ph) {
+      ph.style.width = W.toFixed(1) + "px";
+      ph.style.marginLeft = (-W / 2).toFixed(1) + "px";
+    });
+  }
+
+  function drawHero(now) {
+    var g = geo, r = hero.getBoundingClientRect();
+    var p = clamp(-r.top / Math.max(1, r.height - g.vh));
+    var a = easeIO(clamp(p / 0.5));
+    hero.style.setProperty("--hp", p.toFixed(4));
+
+    var op = clamp(1 - p * 2.4);
+    text.style.opacity = op.toFixed(3);
+    text.style.transform = "translate3d(0," + (-p * 70).toFixed(1) + "px,0)";
+    text.style.visibility = op < 0.01 ? "hidden" : "";
+
+    var introDone = true;
+    phones.forEach(function (ph, i) {
+      var ti = clamp((now - t0 - 260 - i * 120) / 950);
+      if (ti < 1) introDone = false;
+      var e = easeOut(ti);
+      var sc = g.W / 190;
+      // pose 0: hidden low; pose 1: fan behind the name; pose 2: a straight row; then drop out into the apps
+      var fx = K[i] * g.W * 0.64, fy = g.anchor + ARC[i] * sc, fr = ROT[i];
+      var bx = lerp(0, fx, e), by = lerp(g.anchor + 140, fy, e), br = lerp(0, fr, e);
+      var rx = K[i] * (g.W + g.gap) * g.s, ry = g.rowTop;
+      if (g.grid) {
+        rx = (i % 2 ? 0.5 : -0.5) * (g.W * g.s + g.gap);
+        ry = g.rowTop + (i > 1 ? g.H * g.s + g.gap + 44 : 0);
+      }
+      var x = lerp(bx, rx, a), y = lerp(by, ry, a), rot = lerp(br, 0, a), scale = lerp(1, g.s, a);
+      var d = easeIn(clamp((p - 0.56 - i * 0.05) / 0.3));
+      y += d * (g.vh - g.rowTop + 60);
+      var o = e * (1 - clamp((d - 0.7) / 0.3));
+      ph.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + rot.toFixed(2) + "deg) scale(" + scale.toFixed(4) + ")";
+      ph.style.opacity = o.toFixed(3);
+      ph.style.zIndex = a > 0.5 ? 1 : Z[i];
+      var tag = ph.querySelector(".ph-tag");
+      if (tag) tag.style.opacity = (clamp((a - 0.65) / 0.35) * clamp(1 - d * 2.5)).toFixed(3);
+    });
+    return introDone;
+  }
+
+  /* Screenshot strips drift a little as they pass through the screen */
+  function drift() {
+    var vh = window.innerHeight;
+    strips.forEach(function (s) {
+      var r = s.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      var f = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
+      var figs = s.querySelectorAll("figure");
+      if (figs[0]) figs[0].style.transform = "translate3d(0," + (f * -10).toFixed(1) + "px,0)";
+      if (figs[1]) figs[1].style.transform = "translate3d(0," + (f * 16).toFixed(1) + "px,0)";
+    });
+  }
+
+  function frame(now) {
+    busy = false;
+    var more = false;
+    if (R.classList.contains("hm")) {
+      if (!geo) measure();
+      var r = hero.getBoundingClientRect();
+      if (r.bottom > -50 || now - t0 < introMs) more = !drawHero(now);
+    }
+    drift();
+    if (more) req();
+  }
+  function req() { if (!busy) { busy = true; requestAnimationFrame(frame); } }
+  window.addEventListener("scroll", req, { passive: true });
+  window.addEventListener("resize", function () { geo = null; req(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { geo = null; req(); });
+  req();
+
+  /* Reveals: headings fade up, app text and strips slide in from their own side */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
+  document.querySelectorAll(".reveal, .slide").forEach(function (el) { io.observe(el); });
+
+  /* Each app's colour rule draws across as the section arrives */
+  var ruleIo = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add("drawn"); ruleIo.unobserve(en.target); }
+    });
+  }, { threshold: 0, rootMargin: "0px 0px -12% 0px" });
+  document.querySelectorAll(".app").forEach(function (el) { ruleIo.observe(el); });
+
+  /* Numbers count up once. The HTML already holds the final value. */
+  var fmt = window.Intl ? new Intl.NumberFormat("en-GB") : { format: String };
+  var countIo = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      countIo.unobserve(en.target);
+      var el = en.target, raw = el.textContent, m = raw.match(/^(\D*)([\d,]+)(\D*)$/);
+      if (!m) return;
+      var to = parseInt(m[2].replace(/,/g, ""), 10), start = performance.now(), dur = 1100;
+      el.style.minWidth = el.offsetWidth + "px";
+      el.style.display = "inline-block";
+      (function tick(now) {
+        var t = clamp((now - start) / dur);
+        el.textContent = m[1] + fmt.format(Math.round(to * easeOut(t))) + m[3];
+        if (t < 1) requestAnimationFrame(tick); else { el.textContent = raw; el.style.minWidth = ""; el.style.display = ""; }
+      })(start);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll(".count").forEach(function (el) { countIo.observe(el); });
+})();
