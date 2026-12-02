@@ -2,13 +2,23 @@
 
 A single-page, mobile-first portfolio for Rory Dilks (Year 12): "I tell AI what to build, then check it". It has three counted proof points, a "What I bring" section, a case study for each of the four apps (opened as a sheet), a short "How I work" section, a "Download my CV" button for his public one-page CV, and one primary action, a "Get in touch" mailto button.
 
-This repository is a sanitised copy of the source, prepared for GitHub. It does not include secrets, Cloudflare account or database ids, `node_modules`, deploy caches or design-review screenshots. Private repo; the live site is at https://rory-dilks-portfolio.lifts-220f.workers.dev
+**Live:** https://rory-dilks-portfolio.lifts-220f.workers.dev
 
-Current version: **v4** (live 2 December 2026, about 12:20 UK time), rebuilt around the employer argument. v3 (2 December 2026) added the phone-stack scroll hero and the richer page motion.
+Designed and directed by Rory Dilks, built with AI agents.
+
+<p>
+  <img src="web/images/econ-today.png" width="230" alt="Revision app">
+  <img src="web/images/fitness-home.png" width="230" alt="Gym app">
+  <img src="web/images/pay-home.png" width="230" alt="Money app">
+</p>
+
+This repository is a sanitised copy of the source, published on GitHub as a portfolio piece. It does not include secrets, Cloudflare account or database ids, `node_modules`, deploy caches or design-review screenshots.
+
+Current version: **v4.1** (2 December 2026): adds "View the code" links to the public GitHub repos. v4 (live 2 December 2026) rebuilt the page around the employer argument; v3 added the phone-stack scroll hero and the richer page motion.
 
 ## What I directed
 
-Rory Dilks chose the wording (full name and Year 12 only, no age or town), the live app links, lifeguarding in the Pay & Goals text, and his personal Gmail for contact. He asked for the same feel and fonts as his tutoring site, with its own colour scheme, then a phone-stack hero like that site's full-screen motion. An AI agent, Digby, built and tested the site. Critiquito reviewed the design, and those fixes were shipped. I did not write the code myself.
+Rory Dilks chose the wording, the live app links, lifeguarding in the Pay & Goals text and the contact button. He asked for the same feel and fonts as his tutoring site, with its own colour scheme, then a phone-stack hero like that site's full-screen motion. An AI agent, Digby, built and tested the site. Critiquito reviewed the design, and those fixes were shipped. Rory did not write the code himself.
 
 ## Look
 
@@ -47,4 +57,4 @@ tools/deploy.mjs     strips the draft blocks, then deploys (--dry-run stops befo
 
 ## Licence
 
-Private source, prepared as a portfolio piece.
+All rights reserved. The source is public so it can be read as a portfolio piece; it is not licensed for reuse. Fonts load from Google Fonts (SIL Open Font License); none are self-hosted here.

@@ -275,6 +275,7 @@ section p:last-child { margin-bottom: 0; }
 .go span { display: inline-block; transition: transform 0.2s var(--ease); font-size: 1.25em; line-height: 1; }
 .go:hover { color: var(--primary-d); border-bottom-color: var(--primary-d); }
 .go:hover span { transform: translateX(4px); }
+.case-body p:has(> .go.code) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem 1.5rem; }
 
 details { margin-top: 0.5rem; border-top: 1px solid var(--line); }
 summary {
