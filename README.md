@@ -1,6 +1,6 @@
 # Portfolio site
 
-A single-page, mobile-first portfolio for Rory Dilks (Year 12): "I tell AI what to build, then check it". It has three counted proof points, a "What I bring" section, a case study for each of the four apps (opened as a sheet), a short "How I work" section, a "Download my CV" button for his public one-page CV, and one primary action, a "Get in touch" mailto button.
+A single-page, mobile-first portfolio for Rory Dilks (Year 12): "42 releases. Four live apps. 24 days. That's what my AI team ships when I'm in charge." It has three counted proof points, a "What I bring" section, a case study for each of the four apps (opened as a sheet), a short "How I work" section, a "Download my CV" button for his public one-page CV, and one primary action, a "Get in touch" mailto button.
 
 **Live:** https://rory-dilks-portfolio.lifts-220f.workers.dev
 

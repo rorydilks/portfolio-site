@@ -418,7 +418,7 @@ footer p { max-width: 42rem; margin: 0; }
 .hero-stick { position: relative; padding: 2.5rem 0 0; overflow: hidden; }
 .hero-text { text-align: center; position: relative; z-index: 2; }
 .hero-text .standfirst { margin-inline: auto; max-width: 36rem; }
-.hero h1 { margin-inline: auto; max-width: 15ch; }
+.hero h1 { margin-inline: auto; max-width: 100%; }
 .draw { position: relative; white-space: nowrap; }
 .draw::after {
   content: "";
@@ -491,7 +491,9 @@ footer p { max-width: 42rem; margin: 0; }
   height: 100svh;
   padding-top: clamp(76px, 10vh, 104px);
 }
-@media (min-width: 721px) { .hero h1 { max-width: 19ch; } }
+@media (min-width: 721px) {
+  .hero h1 { max-width: 22em; font-size: clamp(2.2rem, 4.2vw, 3.35rem); }
+}
 .hm .stack { position: absolute; inset: 0; height: auto; margin: 0; -webkit-mask-image: none; mask-image: none; }
 .hm .ph { transform: none; transform-origin: 50% 0; will-change: transform, opacity; opacity: 0; }
 .hm .ph-tag { will-change: opacity; }
@@ -823,6 +825,26 @@ html.sheet-open { overflow: hidden; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; color: var(--muted); }
 }
 
-/* v4 fixes: the headline breaks after "build," on wider screens only */
+/* v4.4 headline: numbers break on a phone, sit on one line on a laptop */
 .br-wide { display: none; }
-@media (min-width: 721px) { .br-wide { display: inline; } .hero h1 { max-width: 22ch; } }
+.br-narrow { display: inline; }
+@media (min-width: 721px) {
+  .br-wide { display: inline; }
+  .br-narrow { display: none; }
+  .hero h1 { max-width: 22em; font-size: clamp(2.2rem, 4.2vw, 3.35rem); }
+}
+.h1-stat { display: block; text-wrap: balance; }
+.h1-claim {
+  display: block;
+  margin: 0.5rem auto 0;
+  max-width: 24em;
+  font-size: clamp(1.15rem, 2.6vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.016em;
+  text-wrap: balance;
+}
+@media (max-width: 720px) and (max-height: 720px) {
+  .hero h1 { font-size: clamp(1.7rem, 6.4vw, 2.15rem); margin-bottom: 0.55rem; }
+  .h1-claim { font-size: 1.08rem; margin-top: 0.35rem; }
+}
