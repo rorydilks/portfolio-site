@@ -4,6 +4,7 @@
   "type": "module",
   "description": "Draft portfolio site for Rory Dilks. Do not deploy until he says it can go live.",
   "scripts": {
-    "deploy": "node tools/deploy.mjs"
+    "deploy": "node tools/deploy.mjs",
+    "build:check": "node tools/deploy.mjs --dry-run"
   }
 }

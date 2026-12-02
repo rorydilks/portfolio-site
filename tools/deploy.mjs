@@ -29,6 +29,12 @@ if (/noindex|draft-banner|Draft for review|build:draft/i.test(live)) {
 }
 writeFileSync(indexPath, live);
 
+// --dry-run: build .deploy-web and stop, so the live build can be checked locally.
+if (process.argv.includes("--dry-run")) {
+  console.log("deploy: dry run. Built .deploy-web with the draft blocks stripped. Nothing was deployed.");
+  process.exit(0);
+}
+
 const toml = readFileSync(join(root, "wrangler.toml"), "utf8").replace(
   'directory = "./web"',
   'directory = "./.deploy-web"'

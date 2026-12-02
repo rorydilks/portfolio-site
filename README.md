@@ -1,10 +1,10 @@
 # Portfolio site
 
-A single-page, mobile-first portfolio for Rory Dilks (Year 12): "I tell AI what to build, then check it". It shows four apps, a short note on how he runs his AI team, and one primary action, a "Get in touch" mailto button.
+A single-page, mobile-first portfolio for Rory Dilks (Year 12): "I tell AI what to build, then check it". It has three counted proof points, a "What I bring" section, a case study for each of the four apps (opened as a sheet), a short "How I work" section, a "Download my CV" button for his public one-page CV, and one primary action, a "Get in touch" mailto button.
 
 This repository is a sanitised copy of the source, prepared for GitHub. It does not include secrets, Cloudflare account or database ids, `node_modules`, deploy caches or design-review screenshots. Private repo; the live site is at https://rory-dilks-portfolio.lifts-220f.workers.dev
 
-Current version: **v3** (2 December 2026), with the phone-stack scroll hero and the richer page motion.
+Current version: **v4** (live 2 December 2026, about 12:20 UK time), rebuilt around the employer argument. v3 (2 December 2026) added the phone-stack scroll hero and the richer page motion.
 
 ## What I directed
 
@@ -12,7 +12,7 @@ Rory Dilks chose the wording (full name and Year 12 only, no age or town), the l
 
 ## Look
 
-Layout, motion and fonts follow the feel of the tutoring site (Source Serif 4 headings, Instrument Sans body, floating pill header), with a different palette on purpose: stone paper, near-black ink and a deep sea accent. Each app section has a 3px top rule in that app's own button colour. App screenshots swipe sideways on a phone. Reveals only apply to headings and screenshot strips, and everything is visible with no JS or with `prefers-reduced-motion`. No emojis.
+Layout, motion and fonts follow the feel of the tutoring site (Source Serif 4 headings, Instrument Sans body, floating pill header), with a different palette on purpose: stone paper, near-black ink and a deep sea accent. Each app section has a 3px top rule in that app's own button colour. App screenshots swipe sideways on a phone, and each case study opens as a bottom sheet on a phone or a side panel on a laptop (it opens in place with no JS, and prints open). Reveals only apply to headings and screenshot strips, and everything is visible with no JS or with `prefers-reduced-motion`. No emojis.
 
 Screenshots in `web/images/` are from test or empty accounts, resized to 720px wide. The Pay & Goals split is demo data, not a real payslip.
 
@@ -24,7 +24,7 @@ Screenshots in `web/images/` are from test or empty accounts, resized to 720px w
 
 ## Local preview
 
-Open `web/index.html` in a browser, or serve the `web/` folder. The local copy still has the draft banner and noindex tag. Those are stripped only when deploying.
+Open `web/index.html` in a browser, or serve the `web/` folder. The local copy still has the draft banner and noindex tag. Those are stripped only when deploying. `npm run build:check` builds the stripped copy in `.deploy-web` and stops without deploying.
 
 ## Deploy
 
@@ -39,10 +39,10 @@ The live Worker is `rory-dilks-portfolio` at https://rory-dilks-portfolio.lifts-
 ## Layout
 
 ```
-web/                 the site (HTML, CSS, JS, images)
+web/                 the site (HTML, CSS, JS, images, public CV PDF)
 worker/src/index.js  passes requests to the assets binding
 wrangler.toml        Worker name rory-dilks-portfolio (no account id)
-tools/deploy.mjs     strips the draft blocks, then deploys
+tools/deploy.mjs     strips the draft blocks, then deploys (--dry-run stops before deploying)
 ```
 
 ## Licence

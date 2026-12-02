@@ -38,6 +38,47 @@
   stripSetup();
   window.addEventListener("resize", stripSetup);
 
+  /* Case studies: a sheet with JS (bottom sheet on a phone, side panel on a
+     laptop). Without JS, or without <dialog>, the details open in place. */
+  var sheet = document.getElementById("sheet");
+  if (sheet && typeof sheet.showModal === "function") {
+    var sBody = sheet.querySelector(".sheet-body");
+    var sTitle = sheet.querySelector("#sheet-title");
+    var lastSummary = null;
+    var closeSheet = function () { if (sheet.open) sheet.close(); };
+    document.querySelectorAll("details.case > summary").forEach(function (sum) {
+      sum.setAttribute("aria-haspopup", "dialog");
+      sum.addEventListener("click", function (e) {
+        e.preventDefault();
+        var d = sum.parentNode, app = d.closest(".app");
+        var h = app && app.querySelector("h3");
+        sTitle.textContent = h ? h.textContent : "Case study";
+        sheet.style.setProperty("--accent", app ? getComputedStyle(app).getPropertyValue("--accent") : "");
+        sBody.innerHTML = "";
+        sBody.appendChild(d.querySelector(".case-body").cloneNode(true));
+        sBody.scrollTop = 0;
+        lastSummary = sum;
+        sheet.showModal();
+        R.classList.add("sheet-open");
+        if (location.hash !== "#" + d.id && history.replaceState) history.replaceState(null, "", "#" + d.id);
+      });
+    });
+    sheet.querySelector(".sheet-close").addEventListener("click", closeSheet);
+    sheet.addEventListener("click", function (e) { if (e.target === sheet) closeSheet(); });
+    sheet.addEventListener("close", function () {
+      R.classList.remove("sheet-open");
+      if (history.replaceState && /^#case-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+      if (lastSummary) lastSummary.focus();
+    });
+    /* A shared link such as #case-fitness opens that case study */
+    var m = /^#(case-[a-z]+)$/.exec(location.hash);
+    var target = m && document.getElementById(m[1]);
+    if (target) { target.querySelector("summary").click(); }
+  }
+  /* Printing: every case study is printed open */
+  window.addEventListener("beforeprint", function () { document.querySelectorAll("details").forEach(function (d) { d.setAttribute("data-was", d.open ? "1" : ""); d.open = true; }); });
+  window.addEventListener("afterprint", function () { document.querySelectorAll("details").forEach(function (d) { d.open = d.getAttribute("data-was") === "1"; }); });
+
   if (reduced || !("IntersectionObserver" in window) || !window.requestAnimationFrame) return;
 
   R.classList.add("rv");
@@ -74,7 +115,13 @@
       s = Math.min(1.25, (vw - 48 - gap) / (2 * W), (avail2 - gap - 2 * tag) / (2 * H));
       rowTop = Math.max(84, 64 + (vh - 64 - (2 * H * s + gap + 2 * tag)) / 2);
     }
-    geo = { vw: vw, vh: vh, anchor: anchor, W: W, gap: gap, s: s, H: H, rowTop: rowTop, grid: grid };
+    var kids = [].slice.call(text.children);
+    var offIn = function (el) { var y = 0; while (el && el !== stick) { y += el.offsetTop; el = el.offsetParent; } return y; };
+    var hdr = document.querySelector(".top");
+    // where each line sits on screen while the hero is pinned (stick top = 0)
+    geo = { vw: vw, vh: vh, anchor: anchor, W: W, gap: gap, s: s, H: H, rowTop: rowTop, grid: grid,
+      kids: kids, kidTop: kids.map(offIn),
+      headH: hdr ? hdr.offsetHeight + 4 : 70 };
     phones.forEach(function (ph) {
       ph.style.width = W.toFixed(1) + "px";
       ph.style.marginLeft = (-W / 2).toFixed(1) + "px";
@@ -87,10 +134,23 @@
     var a = easeIO(clamp(p / 0.5));
     hero.style.setProperty("--hp", p.toFixed(4));
 
-    var op = clamp(1 - p * 2.4);
+    // The headline moves up in step with the phones, so a rising phone never
+    // slides over the words or buttons; it has faded out before the row forms.
+    // Each line fades only as it slides up under the header, so the buttons
+    // stay solid while they are fully on screen; the block fades at the end.
+    var lift = Math.max(0, g.anchor - g.rowTop + 40);
+    var shift = Math.max(p * 70, a * lift);
+    var op = clamp(1 - (p - 0.52) * 5);
     text.style.opacity = op.toFixed(3);
-    text.style.transform = "translate3d(0," + (-p * 70).toFixed(1) + "px,0)";
+    text.style.transform = "translate3d(0," + (-shift).toFixed(1) + "px,0)";
     text.style.visibility = op < 0.01 ? "hidden" : "";
+    var edge = g.headH, stickTop = stick.getBoundingClientRect().top;
+    for (var k = 0; k < g.kids.length; k++) {
+      var kid = g.kids[k], top = stickTop + g.kidTop[k] - shift;
+      var ko = clamp((top - edge) / 70);
+      kid.style.opacity = ko.toFixed(3);
+      kid.style.pointerEvents = ko < 0.3 || op < 0.3 ? "none" : "";
+    }
 
     var introDone = true;
     phones.forEach(function (ph, i) {

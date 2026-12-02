@@ -238,7 +238,7 @@ section, .hero { scroll-margin-top: 5.5rem; }
 section { padding: clamp(2.25rem, 5vw, 3.5rem) 0; }
 section p { margin: 0 0 1rem; max-width: var(--measure); }
 section p:last-child { margin-bottom: 0; }
-#how { border-top: 1px solid var(--line); }
+#contact { border-top: 1px solid var(--line); }
 .tint { background: var(--band); }
 .apps-head { padding-top: clamp(2.25rem, 5vw, 3.5rem); }
 .apps-head .lede { margin-bottom: 0; }
@@ -482,7 +482,7 @@ footer p { max-width: 42rem; margin: 0; }
 .hm .hero { height: 185vh; margin-bottom: -42vh; border-bottom: 0; }
 /* the apps scroll up over the last part of the pinned hero, so the falling
    phones drop straight into them */
-.hm #apps { position: relative; z-index: 3; background: var(--bg); box-shadow: 0 -1px 0 var(--line); }
+.hm #bring { position: relative; z-index: 3; background: var(--bg); box-shadow: 0 -1px 0 var(--line); }
 .hm .hero-stick {
   position: sticky;
   top: 0;
@@ -495,10 +495,11 @@ footer p { max-width: 42rem; margin: 0; }
 .hm .ph { transform: none; transform-origin: 50% 0; will-change: transform, opacity; opacity: 0; }
 .hm .ph-tag { will-change: opacity; }
 .hm .hero-text { will-change: transform, opacity; }
-.hm .hero-text > * { animation: rise 0.9s var(--ease) both; }
+.hm .hero-text > * { animation: rise 0.9s var(--ease) backwards; }
 .hm .hero-text > :nth-child(2) { animation-delay: 0.08s; }
 .hm .hero-text > :nth-child(3) { animation-delay: 0.18s; }
 .hm .hero-text > :nth-child(4) { animation-delay: 0.28s; }
+.hm .hero-text > :nth-child(5) { animation-delay: 0.36s; }
 .hm .draw::after { animation: drawline 0.9s 0.75s var(--ease) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 @keyframes drawline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -533,10 +534,237 @@ summary:hover { color: var(--primary); }
   .rv .reveal:not(.in), .rv .slide:not(.in) { opacity: 1; transform: none; }
   .btn:hover { transform: none; }
 }
-@media print {
-  .draft-banner, .menu, .btn { display: none; }
-  .hero { height: auto !important; }
-  .hero-stick { position: static !important; height: auto !important; }
-  .rv .reveal, .rv .slide { opacity: 1 !important; transform: none !important; }
-}
+
 .app { overflow-x: clip; }
+
+/* ---------- v4: proof points, strengths, case studies, sheet, CV ---------- */
+.proof {
+  list-style: none;
+  margin: 1.25rem auto 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 40rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.proof li {
+  padding: 0.7rem 0.6rem;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.proof li + li { border-left: 1px solid var(--line); }
+.proof strong {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.15rem;
+}
+.hero-actions { margin-top: 1.25rem; }
+
+#bring { padding-top: clamp(2.5rem, 6vw, 4rem); }
+.bring {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--ink);
+}
+.bring li {
+  position: relative;
+  padding: 1.1rem 0 1.15rem;
+  border-bottom: 1px solid var(--line);
+}
+.bring h3 { font-size: 1.3rem; font-weight: 600; margin: 0 0 0.35rem; }
+.bring p { margin: 0 0 0.5rem; font-size: 1.0625rem; }
+.bring .seen { margin: 0; font-size: 0.9375rem; color: var(--muted); }
+.bring .seen a { font-weight: 600; }
+@media (min-width: 900px) {
+  .bring { grid-template-columns: 1fr 1fr; column-gap: 3.5rem; }
+  .bring li:nth-child(-n+2) { border-top: 0; }
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 0.25rem 0 0.75rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.facts div { padding: 0.6rem 0.75rem 0.65rem 0; }
+.facts div + div { padding-left: 0.75rem; border-left: 1px solid var(--line); }
+.facts dt {
+  font-family: var(--font-head);
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.facts dd { margin: 0.2rem 0 0; font-size: 0.875rem; line-height: 1.3; color: var(--muted); }
+
+.case { margin-top: 0.25rem; border-top: 0; }
+.case > summary {
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 0 1rem 0 1.1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--card);
+  transition: background 0.2s var(--ease), border-color 0.2s;
+}
+.case > summary:hover { background: var(--band); color: var(--ink); }
+.case > summary::after { content: "\203A"; font-size: 1.6rem; line-height: 1; transform: none; }
+.case[open] > summary::after { transform: rotate(90deg); }
+.case-body { padding: 0.5rem 0 0.25rem; }
+.case .case-body > p:last-child { display: none; }
+.case-body h4 {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 1rem 0 0.25rem;
+}
+.case-body h4:first-child { margin-top: 0.25rem; }
+.case-body p { font-size: 1rem; margin: 0; max-width: 36rem; }
+.case-body .brief {
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  line-height: 1.4;
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--accent, var(--primary));
+}
+.open { margin: 0.4rem 0 0; }
+
+/* Sheet: bottom sheet on a phone, side panel on a laptop. JS only. */
+.sheet {
+  padding: 0;
+  border: 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: 88svh;
+  margin: auto 0 0;
+  border-radius: 20px 20px 0 0;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 -12px 40px -18px rgba(23, 28, 25, 0.45);
+}
+.sheet::backdrop { background: rgba(23, 28, 25, 0.42); }
+.sheet[open] { display: flex; flex-direction: column; animation: sheet-up 0.32s var(--ease) both; }
+.sheet::backdrop { animation: fade 0.25s both; }
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fade { from { opacity: 0; } }
+.sheet-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1rem 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  border-top: 3px solid var(--accent, var(--primary));
+  border-radius: 20px 20px 0 0;
+}
+.grab { position: absolute; left: 50%; top: 6px; width: 40px; height: 4px; margin-left: -20px; border-radius: 4px; background: var(--line); }
+.sheet-head h3 { margin: 0 auto 0 0; font-size: 1.4rem; }
+.sheet-close {
+  font: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+.sheet-close:hover { background: var(--band); }
+.sheet-body { overflow-y: auto; padding: 0.5rem 1.25rem 1.75rem; overscroll-behavior: contain; }
+.sheet-body .case-body > p:last-child { margin-top: 1.25rem; }
+@media (min-width: 721px) {
+  .sheet { width: min(34rem, 92vw); max-height: 100vh; height: 100vh; margin: 0 0 0 auto; border-radius: 0; }
+  .sheet-head { border-radius: 0; }
+  .sheet[open] { animation-name: sheet-in; }
+  .grab { display: none; }
+  @keyframes sheet-in { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+html.sheet-open { overflow: hidden; }
+
+.flow { list-style: none; counter-reset: flow; margin: 1.25rem 0 0.5rem; padding: 0; }
+.flow li {
+  counter-increment: flow;
+  position: relative;
+  padding: 0.75rem 0 0.75rem 2.6rem;
+  border-top: 1px solid var(--ctrl);
+  font-size: 1.0625rem;
+}
+.flow li::before {
+  content: counter(flow);
+  position: absolute;
+  left: 0;
+  top: 0.8rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.flow strong { font-weight: 600; }
+#how details { margin-top: 0; }
+
+.cv { display: grid; gap: 1.25rem; align-items: end; }
+.cv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.btn-line { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); gap: 0.5rem; }
+.btn-line:hover { background: var(--band); color: var(--ink); }
+.btn .small { font-weight: 400; font-size: 0.875rem; color: var(--muted); }
+.cv-actions .go { flex-basis: 100%; }
+@media (min-width: 900px) {
+  .cv { grid-template-columns: minmax(0, 1fr) auto; column-gap: 3rem; }
+  .cv-actions { justify-content: flex-end; max-width: 26rem; }
+  .cv-actions .go { flex-basis: auto; }
+}
+
+@media (max-width: 720px) {
+  .proof li { padding: 0.55rem 0.4rem; font-size: 0.8125rem; }
+  .proof strong { font-size: 1.3rem; }
+  .hero .standfirst { font-size: 1.05rem; margin-bottom: 0; }
+  .hero h1 { margin-bottom: 0.75rem; }
+  .hero-actions { margin-top: 1rem; gap: 0.5rem 1.25rem; }
+  .hm .hero-stick { padding-top: 80px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet[open], .sheet::backdrop { animation: none; }
+}
+@media print {
+  .draft-banner, .menu, .top, .btn, .sheet, .hero .stack, .open, .skip { display: none !important; }
+  .hero { height: auto !important; margin: 0 !important; }
+  .hero-stick { position: static !important; height: auto !important; padding: 0 !important; }
+  .hero-text { opacity: 1 !important; transform: none !important; visibility: visible !important; }
+  .rv .reveal, .rv .slide { opacity: 1 !important; transform: none !important; }
+  .case > summary { display: none; }
+  .case .case-body > p:last-child { display: block; }
+  .strip { overflow: visible; }
+  .strip figure { flex: 0 0 30%; }
+  .app { break-inside: avoid; }
+  body { font-size: 11pt; background: #fff; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; color: var(--muted); }
+}
+
+/* v4 fixes: the headline breaks after "build," on wider screens only */
+.br-wide { display: none; }
+@media (min-width: 721px) { .br-wide { display: inline; } .hero h1 { max-width: 22ch; } }
