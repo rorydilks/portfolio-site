@@ -50,8 +50,8 @@
       sum.setAttribute("aria-haspopup", "dialog");
       sum.addEventListener("click", function (e) {
         e.preventDefault();
-        var d = sum.parentNode, app = d.closest(".app");
-        var h = app && app.querySelector("h3");
+        var d = sum.parentNode, app = d.closest(".app, .idea");
+        var h = app && (app.querySelector("h3") || app.querySelector(".idea-title"));
         sTitle.textContent = h ? h.textContent : "Case study";
         sheet.style.setProperty("--accent", app ? getComputedStyle(app).getPropertyValue("--accent") : "");
         sBody.innerHTML = "";
@@ -67,13 +67,13 @@
     sheet.addEventListener("click", function (e) { if (e.target === sheet) closeSheet(); });
     sheet.addEventListener("close", function () {
       R.classList.remove("sheet-open");
-      if (history.replaceState && /^#case-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+      if (history.replaceState && /^#(?:case|idea)-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
       if (lastSummary) lastSummary.focus();
     });
     /* A shared link such as #case-fitness opens that case study */
-    var m = /^#(case-[a-z]+)$/.exec(location.hash);
+    var m = /^#((?:case|idea)-[a-z-]+)$/.exec(location.hash);
     var target = m && document.getElementById(m[1]);
-    if (target) { target.querySelector("summary").click(); }
+    if (target) { (target.querySelector("summary") || target.querySelector(".idea-case summary")).click(); }
   }
   /* Printing: every case study is printed open */
   window.addEventListener("beforeprint", function () { document.querySelectorAll("details").forEach(function (d) { d.setAttribute("data-was", d.open ? "1" : ""); d.open = true; }); });

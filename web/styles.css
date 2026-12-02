@@ -646,6 +646,62 @@ summary:hover { color: var(--primary); }
 }
 .open { margin: 0.4rem 0 0; }
 
+
+/* What I'm working on: compact idea cards, same sheet as case studies */
+#now { padding: clamp(2.25rem, 5vw, 3.5rem) 0 clamp(2.75rem, 6vw, 4rem); }
+.ideas {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+.idea { margin: 0; }
+.idea-case { margin: 0; border-top: 0; }
+.idea-case > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "title status chev" "meta status chev";
+  column-gap: 0.75rem;
+  row-gap: 0.1rem;
+  align-items: center;
+  min-height: 64px;
+  padding: 0.7rem 0.15rem 0.7rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+@media (hover: hover) {
+  .idea-case > summary:hover { background: var(--band); color: var(--ink); }
+}
+.idea-title {
+  grid-area: title;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+.idea-meta {
+  grid-area: meta;
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+.idea-status {
+  grid-area: status;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.idea-case > summary::after { grid-area: chev; font-size: 1.4rem; }
+.idea-case .case-body { padding: 0.75rem 0 1.25rem; }
+.idea-case .case-body > p:last-child { display: block; }
+.sheet-body .idea-case .case-body, .sheet-body .case-body { }
+
 /* Sheet: bottom sheet on a phone, side panel on a laptop. JS only. */
 .sheet {
   padding: 0;
@@ -690,7 +746,7 @@ summary:hover { color: var(--primary); }
 }
 .sheet-close:hover { background: var(--band); }
 .sheet-body { overflow-y: auto; padding: 0.5rem 1.25rem 1.75rem; overscroll-behavior: contain; }
-.sheet-body .case-body > p:last-child { margin-top: 1.25rem; }
+.sheet-body .case-body > p:last-child:has(.go) { margin-top: 1.25rem; }
 @media (min-width: 721px) {
   .sheet { width: min(34rem, 92vw); max-height: 100vh; height: 100vh; margin: 0 0 0 auto; border-radius: 0; }
   .sheet-head { border-radius: 0; }
@@ -758,6 +814,7 @@ html.sheet-open { overflow: hidden; }
   .hero-text { opacity: 1 !important; transform: none !important; visibility: visible !important; }
   .rv .reveal, .rv .slide { opacity: 1 !important; transform: none !important; }
   .case > summary { display: none; }
+  .idea-case > summary { display: grid; border: 0; }
   .case .case-body > p:last-child { display: block; }
   .strip { overflow: visible; }
   .strip figure { flex: 0 0 30%; }
