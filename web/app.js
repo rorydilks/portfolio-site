@@ -7,6 +7,13 @@
   var nav = document.getElementById("mainnav");
   var btn = document.querySelector(".menu");
 
+  /* Assemble contact links so the address is not in the HTML */
+  (function () {
+    var u = ["roryrdilks", "gmail", "com"];
+    var href = "mailto:" + u[0] + "@" + u[1] + "." + u[2] + "?subject=Hello%20Rory";
+    document.querySelectorAll(".js-mail").forEach(function (el) { el.href = href; });
+  })();
+
   /* Menu: label switches to Close while open */
   if (btn && nav) {
     var setMenu = function (open) {
@@ -137,20 +144,23 @@
     // The headline moves up in step with the phones, so a rising phone never
     // slides over the words or buttons; it has faded out before the row forms.
     // Each line fades only as it slides up under the header, so the buttons
-    // stay solid while they are fully on screen; the block fades at the end.
+    // stay solid while they are fully on screen.
     var lift = Math.max(0, g.anchor - g.rowTop + 40);
     var shift = Math.max(p * 70, a * lift);
-    var op = clamp(1 - (p - 0.52) * 5);
-    text.style.opacity = op.toFixed(3);
+    text.style.opacity = "1";
     text.style.transform = "translate3d(0," + (-shift).toFixed(1) + "px,0)";
-    text.style.visibility = op < 0.01 ? "hidden" : "";
     var edge = g.headH, stickTop = stick.getBoundingClientRect().top;
+    var anyVisible = false;
     for (var k = 0; k < g.kids.length; k++) {
       var kid = g.kids[k], top = stickTop + g.kidTop[k] - shift;
-      var ko = clamp((top - edge) / 70);
+      // Buttons stay solid until they reach the header; other lines fade earlier.
+      var zone = kid.classList.contains("hero-actions") ? 24 : 70;
+      var ko = clamp((top - edge) / zone);
+      if (ko > 0.01) anyVisible = true;
       kid.style.opacity = ko.toFixed(3);
-      kid.style.pointerEvents = ko < 0.3 || op < 0.3 ? "none" : "";
+      kid.style.pointerEvents = ko < 0.3 ? "none" : "";
     }
+    text.style.visibility = anyVisible ? "" : "hidden";
 
     var introDone = true;
     phones.forEach(function (ph, i) {

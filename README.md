@@ -1,6 +1,6 @@
 # Portfolio site
 
-A single-page, mobile-first portfolio for Rory Dilks (Year 12): "42 releases. Four live apps. 24 days. That's what my AI team ships when I'm in charge." It has three counted proof points, a "What I bring" section, a case study for each of the four apps (opened as a sheet), a short "How I work" section, a "Download my CV" button for his public one-page CV, and one primary action, a "Get in touch" mailto button.
+A single-page, mobile-first portfolio for Rory Dilks (Year 12): "42 versions. Four live apps. 24 days. That's what my AI team ships when I'm in charge." It has a counted proof point, a "What I bring" section, a case study for each of the four apps (opened as a sheet), a short "How I work" section, a "Download my CV" button for his public one-page CV, and one primary action, a "Get in touch" mailto button.
 
 **Live:** https://rory-dilks-portfolio.lifts-220f.workers.dev
 
@@ -14,7 +14,7 @@ Designed and directed by Rory Dilks, built with AI agents.
 
 This repository is a sanitised copy of the source, published on GitHub as a portfolio piece. It does not include secrets, Cloudflare account or database ids, `node_modules`, deploy caches or design-review screenshots.
 
-Current version: **v4.4** (2 December 2026): the website-pitch wording no longer says no one has said yes yet. v4.3 added What I'm working on (Projects) and the header CV link.
+Current version: **v4.5** (2 December 2026): Critiquito's v4.4 live-site fixes, re-checked and passed, then two last tweaks Rory approved. Live dots are one dark teal (#0C4E63), and the Working on intro is two short lines. The hero says 42 versions, and Economics lessons are about photos and notes. v4.4 dropped the line that no one had said yes to a website pitch yet. v4.3 added What I'm working on and the header CV link.
 
 ## What I directed
 
