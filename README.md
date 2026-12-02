@@ -14,7 +14,7 @@ Designed and directed by Rory Dilks, built with AI agents.
 
 This repository is a sanitised copy of the source, published on GitHub as a portfolio piece. It does not include secrets, Cloudflare account or database ids, `node_modules`, deploy caches or design-review screenshots.
 
-Current version: **v4.1** (2 December 2026): adds "View the code" links to the public GitHub repos. v4 (live 2 December 2026) rebuilt the page around the employer argument; v3 added the phone-stack scroll hero and the richer page motion.
+Current version: **v4.2** (2 December 2026): "View the code" links to all five public GitHub repos (v4.1 added the first four). v4 (live 2 December 2026) rebuilt the page around the employer argument; v3 added the phone-stack scroll hero and the richer page motion.
 
 ## What I directed
 
