@@ -415,7 +415,7 @@ footer p { max-width: 42rem; margin: 0; }
 
 /* ---------- Hero: phone stack ----------
    Static by default (no JS, reduced motion, print): text, then a fanned
-   stack of four phones that peeks up from below. With JS and motion allowed,
+   stack of five phones that peeks up from below. With JS and motion allowed,
    html.hm pins the hero and app.js scrubs the phones as you scroll. */
 .hero { border-bottom: 1px solid var(--line); }
 .hero-stick { position: relative; padding: 2.5rem 0 0; overflow: hidden; }
@@ -468,10 +468,11 @@ footer p { max-width: 42rem; margin: 0; }
   border-radius: 2px;
 }
 /* static fan */
-.ph[data-i="0"] { transform: translate(calc(var(--w) * -0.95), 34px) rotate(-11deg); }
-.ph[data-i="1"] { transform: translate(calc(var(--w) * -0.32), 6px) rotate(-3.5deg); z-index: 1; }
-.ph[data-i="2"] { transform: translate(calc(var(--w) * 0.32), 6px) rotate(3.5deg); z-index: 1; }
-.ph[data-i="3"] { transform: translate(calc(var(--w) * 0.95), 34px) rotate(11deg); }
+.ph[data-i="0"] { transform: translate(calc(var(--w) * -1.2), 44px) rotate(-13deg); }
+.ph[data-i="1"] { transform: translate(calc(var(--w) * -0.6), 14px) rotate(-6.5deg); z-index: 1; }
+.ph[data-i="2"] { transform: translate(0, 0); z-index: 2; }
+.ph[data-i="3"] { transform: translate(calc(var(--w) * 0.6), 14px) rotate(6.5deg); z-index: 1; }
+.ph[data-i="4"] { transform: translate(calc(var(--w) * 1.2), 44px) rotate(13deg); }
 
 /* motion mode: pinned, scroll-scrubbed hero */
 .hm .hero { height: 185vh; margin-bottom: -42vh; border-bottom: 0; }

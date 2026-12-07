@@ -93,7 +93,8 @@
   var stick = hero && hero.querySelector(".hero-stick");
   var text = hero && hero.querySelector(".hero-text");
   var phones = hero ? [].slice.call(hero.querySelectorAll(".ph")) : [];
-  if (hero && stick && text && phones.length === 4) R.classList.add("hm");
+  var N = phones.length;
+  if (hero && stick && text && N >= 2) R.classList.add("hm");
 
   var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
   var lerp = function (a, b, t) { return a + (b - a) * t; };
@@ -101,7 +102,17 @@
   var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
   var easeIn = function (t) { return t * t * t; };
 
-  var K = [-1.5, -0.5, 0.5, 1.5], ROT = [-11, -3.5, 3.5, 11], ARC = [30, 6, 6, 30], Z = [1, 2, 2, 1];
+  // Fan poses for any number of phones: K is each phone's place from the
+  // middle, outer phones tilt and drop more, the middle ones sit on top.
+  var mid = (N - 1) / 2, K = [], ROT = [], ARC = [], Z = [];
+  for (var q = 0; q < N; q++) {
+    var u = mid ? (q - mid) / mid : 0;
+    K.push(q - mid); ROT.push(u * (N > 4 ? 13 : 11)); ARC.push(N > 4 ? 40 * u * u : (Math.abs(u) < 0.5 ? 6 : 30));
+    Z.push(1 + Math.round((1 - Math.abs(u)) * 2));
+  }
+  var FAN = N > 4 ? 0.52 : 0.64, STAG = 0.15 / Math.max(1, N - 1);
+  // Phone grid: two rows, the top one takes the odd phone
+  var COLS = Math.ceil(N / 2);
   var t0 = performance.now(), introMs = 1500, busy = false, geo = null;
 
   function measure() {
@@ -112,14 +123,14 @@
     var cap = vw <= 720 ? vw * 0.3 : Math.min(vw * 0.18, 210);
     var W = Math.max(92, Math.min(cap, (avail + 50) / 1.703));
     var gap = Math.max(12, W * 0.14);
-    var s = Math.min(vw <= 720 ? 1 : 1.12, (vw - 28) / (4 * W + 3 * gap));
+    var s = Math.min(vw <= 720 ? 1 : 1.12, Math.min(vw - 28, 1120) / (N * W + (N - 1) * gap));
     var H = W * 1.703;
     var rowTop = Math.max(70, (vh - H * s) / 2 - 18);
-    // On a phone the four line up as a 2 x 2 grid, so they stay big enough to read
+    // On a phone the phones line up in two rows, so they stay big enough to read
     var grid = vw <= 720;
     if (grid) {
       var tag = 44, avail2 = vh - 100;
-      s = Math.min(1.25, (vw - 48 - gap) / (2 * W), (avail2 - gap - 2 * tag) / (2 * H));
+      s = Math.min(1.25, (vw - 48 - (COLS - 1) * gap) / (COLS * W), (avail2 - gap - 2 * tag) / (2 * H));
       rowTop = Math.max(84, 64 + (vh - 64 - (2 * H * s + gap + 2 * tag)) / 2);
     }
     var kids = [].slice.call(text.children);
@@ -145,7 +156,8 @@
     // slides over the words or buttons; it has faded out before the row forms.
     // Each line fades only as it slides up under the header, so the buttons
     // stay solid while they are fully on screen.
-    var lift = Math.max(0, g.anchor - g.rowTop + 40);
+    // (with smaller phones the row sits lower, so also lift the text clear of the header)
+    var lift = Math.max(0, g.anchor - g.rowTop + 40, g.anchor - g.headH + 20);
     var shift = Math.max(p * 70, a * lift);
     text.style.opacity = "1";
     text.style.transform = "translate3d(0," + (-shift).toFixed(1) + "px,0)";
@@ -169,15 +181,16 @@
       var e = easeOut(ti);
       var sc = g.W / 190;
       // pose 0: hidden low; pose 1: fan behind the name; pose 2: a straight row; then drop out into the apps
-      var fx = K[i] * g.W * 0.64, fy = g.anchor + ARC[i] * sc, fr = ROT[i];
+      var fx = K[i] * g.W * FAN, fy = g.anchor + ARC[i] * sc, fr = ROT[i];
       var bx = lerp(0, fx, e), by = lerp(g.anchor + 140, fy, e), br = lerp(0, fr, e);
       var rx = K[i] * (g.W + g.gap) * g.s, ry = g.rowTop;
       if (g.grid) {
-        rx = (i % 2 ? 0.5 : -0.5) * (g.W * g.s + g.gap);
-        ry = g.rowTop + (i > 1 ? g.H * g.s + g.gap + 44 : 0);
+        var row = i < COLS ? 0 : 1, inRow = row ? N - COLS : COLS, col = row ? i - COLS : i;
+        rx = (col - (inRow - 1) / 2) * (g.W * g.s + g.gap);
+        ry = g.rowTop + (row ? g.H * g.s + g.gap + 44 : 0);
       }
       var x = lerp(bx, rx, a), y = lerp(by, ry, a), rot = lerp(br, 0, a), scale = lerp(1, g.s, a);
-      var d = easeIn(clamp((p - 0.56 - i * 0.05) / 0.3));
+      var d = easeIn(clamp((p - 0.56 - i * STAG) / 0.3));
       y += d * (g.vh - g.rowTop + 60);
       var o = e * (1 - clamp((d - 0.7) / 0.3));
       ph.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + rot.toFixed(2) + "deg) scale(" + scale.toFixed(4) + ")";
