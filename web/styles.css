@@ -800,6 +800,28 @@ html.sheet-open { overflow: hidden; }
 .flow strong { font-weight: 600; }
 #how details { margin-top: 0; }
 
+/* v4.7: How I work evidence list (hero .proof stays centred) */
+#how .proof {
+  margin: 1.25rem 0 0;
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+  text-align: left;
+}
+#how .go {
+  display: inline;
+}
+#how .go span {
+  margin-left: 0.2em;
+}
+#how .proof + p {
+  margin-top: 1rem;
+  margin-bottom: 0;
+}
+#how .proof + p + details {
+  border-top: none;
+}
+
 .cv { display: grid; gap: 1.25rem; align-items: end; }
 .cv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
 .btn-line { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); gap: 0.5rem; }
